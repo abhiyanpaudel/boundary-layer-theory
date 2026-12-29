@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "boundary-layer-theory"
+version = "0.1.0"
+description = "Blasius boundary layer on a flat plate"
+requires-python = ">=3.10"
+dependencies = ["numpy>=2.0"]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.8"]
+notebook = ["matplotlib>=3.8", "jupyterlab>=4"]
+
+[tool.setuptools.packages.find]
+where = ["python"]
+include = ["boundary_layer"]
