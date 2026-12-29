@@ -99,3 +99,28 @@ These implementations revisit two archived MATLAB exercises, Euler shooting in `
 
 1. P. K. Kundu, I. M. Cohen and D. R. Dowling, [*Fluid Mechanics*](https://shop.elsevier.com/books/fluid-mechanics/kundu/978-0-12-405935-1), 6th ed., Academic Press, 2016, §§10.2–10.3. See p. 479, Eqs. (10.26)–(10.29) for the similarity equations and pp. 480–481, Table 10.1 for velocity profiles.
 2. H. Schlichting and K. Gersten, [*Boundary-Layer Theory*](https://doi.org/10.1007/978-3-662-52919-5), 9th ed., Springer, 2017, §6.5, pp. 156–163. See Eqs. (6.53)–(6.59) for friction drag and (6.60)–(6.64) for the thicknesses. The book denotes $\delta^*$ and $\theta$ by $\delta_1$ and $\delta_2$.
+
+## Verification
+
+The [NASA Glenn laminar flat plate](https://www.grc.nasa.gov/www/wind/valid/fplam/fplam.html) gives 41 values of $u/U$ from the Blasius solution. The [grid program](https://www.grc.nasa.gov/www/wind/valid/fplam/fpgrid.f) uses $t=y\sqrt{U/(2\nu x)}$. Evaluate our profile at $\eta=\sqrt{2}t$ before comparing velocities. No velocity rescaling is needed.
+
+For a second check, [SciPy solve_bvp](https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_bvp.html) solves (4) by collocation with $g(14)=1$ and a tolerance of $10^{-10}$. It starts from an exponential profile. The shooting solutions use $g(10)=1$ and $\Delta\eta=0.01$.
+
+| Quantity | Reference | Maximum absolute difference |
+| --- | --- | ---: |
+| RK4 $u/U$ at 41 stations, linear interpolation | [NASA table](https://www.grc.nasa.gov/www/wind/valid/fplam/fplam.blasius) | 5.88e-6 |
+| Euler $u/U$ at the same stations | NASA table | 2.22e-3 |
+| RK4 $u/U$ at 1,001 grid points | Collocation | 2.19e-9 |
+| RK4 $f''(0)$ | Collocation | 9.89e-10 |
+| RK4 $\delta^*/\ell$ | Quadrature of the collocation solution | 2.75e-6 |
+| RK4 $\theta/\ell$ | Quadrature of the collocation solution | 2.78e-6 |
+
+The NASA values are rounded. The last two comparisons also include trapezoidal integration error. These checks test the numerical solution of the laminar equations. Predicting transition on a real plate requires additional physics.
+
+Run [verify.py](../python/verify.py) from the repository root after installing the package. Omit the file argument to run only the collocation check.
+
+```sh
+python -m pip install scipy
+curl -fsSL https://www.grc.nasa.gov/www/wind/valid/fplam/fplam.blasius -o fplam.blasius
+python python/verify.py fplam.blasius
+```

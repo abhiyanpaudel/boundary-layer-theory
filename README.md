@@ -3,7 +3,7 @@
 Laminar flow over a flat plate at zero incidence. The Blasius equation is solved by shooting with Euler or fourth-order Runge–Kutta integration.
 
 - [MATLAB](matlab/) and [Python](python/boundary_layer/) calculate the velocity profile, boundary layer thicknesses, wall shear and drag.
-- [Notes](notes/blasius.md) give the formulation and references.
+- [Notes](notes/blasius.md) give the formulation, references and [numerical checks against NASA and SciPy](notes/blasius.md#verification).
 - [Notebook](notebooks/blasius.ipynb) compares the two methods and plots the profiles at different stations.
 
 ## MATLAB
