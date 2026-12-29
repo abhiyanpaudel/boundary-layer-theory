@@ -19,6 +19,9 @@ class Plate(NamedTuple):
     cf: np.ndarray
     tau: np.ndarray
     cd: np.ndarray
+    delta3: np.ndarray
+    drag: np.ndarray
+    loss: np.ndarray
 
 
 def _rhs(q):
@@ -70,7 +73,7 @@ def blasius(method="rk4", n=1000, eta_max=10.):
 
 
 def flat_plate(x, U=5., nu=1.47e-5, rho=1.225, sol=None):
-    """Local values at x in metres and mean drag coefficient over [0,x]."""
+    """One face, 0 to x. Drag (N/m) and energy loss rate (W/m) are per span."""
     x = np.asarray(x, dtype=float)
     if x.size == 0 or not np.all(np.isfinite(x) & (x > 0)):
         raise ValueError("The leading edge is singular. Use x > 0.")
@@ -83,9 +86,12 @@ def flat_plate(x, U=5., nu=1.47e-5, rho=1.225, sol=None):
     delta99 = scale*np.interp(0.99, g, eta)
     delta_star = scale*np.trapezoid(1-g, eta)
     theta = scale*np.trapezoid(g*(1-g), eta)
+    delta3 = scale*np.trapezoid(g*(1-g**2), eta)
 
     # Schlichting and Gersten, 9th ed., Section 6.5
     cf = 2*h[0]/np.sqrt(Re)
     tau = 0.5*rho*U**2*cf
     cd = 2*cf
-    return Plate(Re, delta99, delta_star, theta, cf, tau, cd)
+    drag = rho*U**2*theta
+    loss = 0.5*rho*U**3*delta3
+    return Plate(Re, delta99, delta_star, theta, cf, tau, cd, delta3, drag, loss)

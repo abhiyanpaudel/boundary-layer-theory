@@ -38,6 +38,8 @@ if __name__ == "__main__":
     edge = brentq(lambda t: g(t)-0.99, 0., 14.)
     disp = quad(lambda t: 1-g(t), 0., 14.)[0]
     mom = quad(lambda t: g(t)*(1-g(t)), 0., 14.)[0]
+    energy = quad(lambda t: g(t)*(1-g(t)**2), 0., 14.)[0]
+    diss = 4*quad(lambda t: ref.sol(t)[2]**2, 0., 14.)[0]
 
     print("RK4 vs collocation             max absolute error")
     compare("wall curvature", sol.h[0], ref.y[2, 0], 2.e-9)
@@ -45,6 +47,8 @@ if __name__ == "__main__":
     compare("eta99", p.delta99/scale, edge, 3.e-6)
     compare("displacement / scale", p.delta_star/scale, disp, 3.e-6)
     compare("momentum / scale", p.theta/scale, mom, 3.e-6)
+    compare("energy / scale", p.delta3/scale, energy, 3.e-6)
+    compare("energy vs dissipation", energy, diss, 1.e-8)
     compare("CD sqrt(Re) vs 2 momentum", p.cd*np.sqrt(p.Re), 2*mom, 1.e-8)
 
     if len(sys.argv) > 1:

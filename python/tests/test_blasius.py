@@ -40,6 +40,20 @@ class TestBlasius(unittest.TestCase):
         np.testing.assert_allclose(p.cd, 2*p.cf)
         np.testing.assert_allclose(p.cd*x/2, p.theta, rtol=5.e-6)
 
+    def test_energy(self):
+        x = np.array([.025, .1])
+        p = flat_plate(x, sol=self.sol)
+        q = flat_plate(x, U=10., sol=self.sol)
+        scale = x/np.sqrt(p.Re)
+        np.testing.assert_allclose(p.delta3/scale, 1.0444, atol=3.e-5)
+        diss = 4*np.trapezoid(self.sol.h**2, self.sol.eta)
+        np.testing.assert_allclose(p.delta3/scale, diss, atol=3.e-6)
+        np.testing.assert_allclose(p.drag, 0.5*1.225*25*x*p.cd, rtol=5.e-6)
+        np.testing.assert_allclose(p.loss, 0.5*1.225*125*scale*diss, rtol=3.e-6)
+        np.testing.assert_allclose(q.delta3/p.delta3, 1/np.sqrt(2))
+        np.testing.assert_allclose(q.drag/p.drag, 2**1.5)
+        np.testing.assert_allclose(q.loss/p.loss, 2**2.5)
+
     def test_euler(self):
         a = blasius("euler", 100)
         b = blasius("euler", 200)

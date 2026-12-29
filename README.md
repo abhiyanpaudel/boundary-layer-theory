@@ -1,8 +1,8 @@
 # Boundary Layer Theory
 
-Laminar flow over a flat plate at zero incidence. The Blasius equation is solved by shooting with Euler or fourth-order Runge–Kutta integration.
+Double the speed over a flat plate. The layer gets thinner. What happens to the drag and the kinetic energy lost per second? The Blasius equation is solved by shooting with Euler or fourth-order Runge–Kutta integration.
 
-- [MATLAB](matlab/) and [Python](python/boundary_layer/) calculate the velocity profile, boundary layer thicknesses, wall shear and drag.
+- [MATLAB](matlab/) and [Python](python/boundary_layer/) calculate the velocity profile, displacement, momentum and energy thicknesses, wall shear, drag and kinetic energy deficit per second.
 - [Notes](notes/blasius.md) give the formulation, references and [numerical checks against NASA and SciPy](notes/blasius.md#verification).
 - [Notebook](notebooks/blasius.ipynb) compares the two methods and plots the profiles at different stations.
 

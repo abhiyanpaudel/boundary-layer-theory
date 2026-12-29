@@ -23,6 +23,7 @@ def main():
     ax[1].plot(x*1000, p.delta99*1000, label=r"$\delta_{99}$")
     ax[1].plot(x*1000, p.delta_star*1000, label=r"$\delta^*$")
     ax[1].plot(x*1000, p.theta*1000, label=r"$\theta$")
+    ax[1].plot(x*1000, p.delta3*1000, label=r"$\delta_3$")
     ax[1].set(xlabel="x (mm)", ylabel="Thickness (mm)")
     ax[1].legend()
     fig.tight_layout()
