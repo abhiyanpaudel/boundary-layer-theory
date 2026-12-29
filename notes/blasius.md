@@ -115,12 +115,15 @@ For a second check, [SciPy solve_bvp](https://docs.scipy.org/doc/scipy/reference
 | RK4 $\delta^*/\ell$ | Quadrature of the collocation solution | 2.75e-6 |
 | RK4 $\theta/\ell$ | Quadrature of the collocation solution | 2.78e-6 |
 
+The [NASA skin-friction file](https://www.grc.nasa.gov/www/wind/valid/fplam/cf.blasius) gives a separate check. Its [Fortran program](https://www.grc.nasa.gov/www/wind/valid/fplam/blasius.f) uses $x_i=i/29$ ft for $i=1,\ldots,29$, $U=129.6974$ ft/s and $\nu=6.5044372\times10^{-4}$ ft²/s. The script converts those inputs to SI units and reconstructs the unrounded stations. At the last station $Re_L=199398$ and $C_{f,L}=0.00148724$, compared with 0.00149 in the file. The largest absolute difference across all 29 stations is $4.84\times10^{-6}$. NASA uses $0.664/\sqrt{Re_x}$ and writes five decimal places.
+
 The NASA values are rounded. The last two comparisons also include trapezoidal integration error. These checks test the numerical solution of the laminar equations. Predicting transition on a real plate requires additional physics.
 
-Run [verify.py](../python/verify.py) from the repository root after installing the package. Omit the file argument to run only the collocation check.
+Run [verify.py](../python/verify.py) from the repository root after installing the package. Omit both file arguments to run only the collocation check.
 
 ```sh
 python -m pip install scipy
 curl -fsSL https://www.grc.nasa.gov/www/wind/valid/fplam/fplam.blasius -o fplam.blasius
-python python/verify.py fplam.blasius
+curl -fsSL https://www.grc.nasa.gov/www/wind/valid/fplam/cf.blasius -o cf.blasius
+python python/verify.py fplam.blasius cf.blasius
 ```

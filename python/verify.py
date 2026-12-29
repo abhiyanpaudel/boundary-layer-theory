@@ -57,3 +57,11 @@ if __name__ == "__main__":
         euler = blasius("euler")
         vel = np.interp(np.sqrt(2)*t, euler.eta, euler.g)
         compare("Euler u/U vs NASA Glenn", vel, u, 2.3e-3)
+
+    if len(sys.argv) > 2:
+        x, cf = np.loadtxt(sys.argv[2], unpack=True)
+        stations = np.arange(1, 30)/29
+        np.testing.assert_allclose(x, stations, atol=5.e-6, rtol=0.)
+        ft = 0.3048
+        plate = flat_plate(stations*ft, 129.6974*ft, 6.5044372e-4*ft**2, sol=sol)
+        compare("local Cf vs NASA Glenn", plate.cf, cf, 7.e-6)
